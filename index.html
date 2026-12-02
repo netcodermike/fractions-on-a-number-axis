@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build and compare rational numbers on a shared axis and explain when they reduce to the same value.">
+  <title>Fractions on a Number Axis</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab fractions">
+  <div class="intro"><div><h1>Fractions on a Number Axis</h1><p>Build and compare rational numbers on a shared axis and explain when they reduce to the same value.</p></div><a href="https://github.com/netcodermike/fractions-on-a-number-axis">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Shared number line</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="Number line with fraction A above it and fraction B below it"></svg>
+      <dl id="stats" class="stats"></dl>
+      <div id="results"></div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+      <label>Example<select id="preset"><option value="equal">Equivalent fractions</option><option value="negative">Crossing zero</option><option value="close">Close values</option><option value="custom" disabled>Custom</option></select></label>
+        <fieldset><legend>Fraction A</legend><div class="fields"><label>Numerator<input id="an" type="number" value="2" min="-24" max="24" step="1"></label><label>Denominator<input id="ad" type="number" value="3" min="1" max="12" step="1"></label></div></fieldset>
+        <fieldset><legend>Fraction B</legend><div class="fields"><label>Numerator<input id="bn" type="number" value="4" min="-24" max="24" step="1"></label><label>Denominator<input id="bd" type="number" value="6" min="1" max="12" step="1"></label></div></fieldset>
+      <details><summary>How it works</summary><p>The common denominator gives both fractions the same unit. The larger numerator then lies farther to the right on the line. To reduce a fraction, divide its numerator and denominator by their greatest common divisor.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
