@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { fraction, compare } from './app.mjs';
+import { fraction, compare, segmentBetween } from './app.mjs';
+
+test('compares only valid fractions and reports exact segments across zero', () => {
+  assert.throws(() => compare({ numerator: 1, denominator: 0 }, fraction(1, 2)), RangeError);
+  assert.deepEqual(segmentBetween(fraction(-3, 4), fraction(1, 2)), { gap: [5, 4], midpoint: [-1, 8] });
+  assert.deepEqual(segmentBetween(fraction(2, 3), fraction(4, 6)), { gap: [0, 1], midpoint: [2, 3] });
+});
 
 test('equivalent fractions reduce exactly and share a denominator', () => {
   assert.deepEqual(fraction(4, 6).reduced, [2, 3]);

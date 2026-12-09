@@ -10,6 +10,8 @@ Use integer numerators from −24 to 24 and denominators from 1 to 12. The compa
 
 ## Run locally
 
+Use **Show exact gap and midpoint** to mark the segment between the fractions and see both quantities as reduced fractions.
+
 From the repository root, run `python -m http.server 8000` and open [localhost:8000](http://localhost:8000/). All inputs are processed in the browser.
 
 ## Verify
